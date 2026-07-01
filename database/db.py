@@ -31,3 +31,36 @@ def insert_table( amount, date, transaction_type, description):
     conn.close()
 
 
+from datetime import date
+from database.db import insert_table
+
+
+def add_income(amount):
+    insert_table(
+        amount,
+        date.today(),
+        "income",
+        None
+    )
+
+
+def add_expense(amount):
+    insert_table(
+        amount,
+        date.today(),
+        "expense",
+        None
+    )
+
+
+def get_all_transactions():
+    conn = sqlite3.connect("finance.db")
+    cur = conn.cursor()
+
+    query = "SELECT amount, transaction_type FROM finance"
+    cur.execute(query)
+
+    rows = cur.fetchall()
+
+    conn.close()
+    return rows
