@@ -17,28 +17,6 @@ def menu():
         return 0
 
 
-def add_income():
-    amount = float(input("Enter your income: ").strip())
-
-    return {
-        "amount": amount,
-        "date": date.today(),
-        "transaction_type": "income",
-        "description": None
-    }
-
-
-def add_expense():
-    amount = float(input("Enter your expense: ").strip())
-
-    return {
-        "amount": amount,
-        "date": date.today(),
-        "transaction_type": "expense",
-        "description": None
-    }
-
-
 
 while True:
     choice = menu()

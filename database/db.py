@@ -31,20 +31,3 @@ def insert_table( amount, date, transaction_type, description):
     conn.close()
 
 
-def balance_acount():
-    conn = sqlite3.connect("finance.db")
-    cur = conn.cursor()
-    query = """SELECT amount, transaction_type FROM finance"""
-    cur.execute(query)
-    rows = cur.fetchall()
-
-    balance = 0
-    for amount, transaction_type in rows:
-        if transaction_type == "income":
-            balance += amount
-
-        elif transaction_type == "expense":
-            balance -= amount
-
-    conn.close()
-    return balance
