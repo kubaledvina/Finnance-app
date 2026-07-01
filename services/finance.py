@@ -1,5 +1,5 @@
 from datetime import date
-from database.db import insert_table
+from database.db import insert_table, get_all_transactions
 
 
 def add_income(amount):
@@ -24,7 +24,8 @@ def add_expense(amount):
 def balance_acount():
 
     balance = 0
-    rows = ("")
+    rows = get_all_transactions()
+
     for amount, transaction_type in rows:
         if transaction_type == "income":
             balance += amount
