@@ -2,7 +2,6 @@ from datetime import date
 from database.db import insert_table, create_table,  balance_acount
 
 
-
 def menu():
     print("Welcome to the balance calculator!")
     print("1. Add income")
@@ -16,7 +15,6 @@ def menu():
         return int(input("Enter your choice: "))
     except ValueError:
         return 0
-
 
 
 def add_income():
