@@ -1,5 +1,5 @@
-from datetime import date
-from database.db import insert_table, create_table,  balance_acount
+
+from backend.database.db import insert_table, create_table,  balance_acount
 
 
 def menu():
@@ -27,7 +27,7 @@ while True:
             income["amount"],
             income["date"],
             income["transaction_type"],
-            income["description"]
+            income["categorty"]
         )
 
     elif choice == 2:
@@ -36,7 +36,7 @@ while True:
             expense["amount"],
             expense["date"],
             expense["transaction_type"],
-            expense["description"]
+            expense["category"]
         )
 
     elif choice == 3:

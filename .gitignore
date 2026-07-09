@@ -1,5 +1,4 @@
 finance.db
 __pycache__/
-.idea/
+../.idea/
 *.iml
-helper.txt

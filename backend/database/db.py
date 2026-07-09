@@ -18,39 +18,17 @@ def create_table():
     conn.close()
 
 
-def insert_table( amount, date, transaction_type, description):
+def insert_table( amount, date, transaction_type, category):
     conn = sqlite3.connect("finance.db")
     cur = conn.cursor()
 
     query ="""INSERT INTO finance 
-            ( amount, date, transaction_type, description) 
+            ( amount, date, transaction_type, category) 
             VALUES (?, ?, ?, ?)
             """
-    cur.execute(query, (amount, date, transaction_type, description))
+    cur.execute(query, (amount, date, transaction_type, category))
     conn.commit()
     conn.close()
-
-
-from datetime import date
-from database.db import insert_table
-
-
-def add_income(amount):
-    insert_table(
-        amount,
-        date.today(),
-        "income",
-        None
-    )
-
-
-def add_expense(amount):
-    insert_table(
-        amount,
-        date.today(),
-        "expense",
-        None
-    )
 
 
 def get_all_transactions():

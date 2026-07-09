@@ -1,20 +1,22 @@
 from datetime import date
-from database.db import insert_table, get_all_transactions
+from backend.database.db import insert_table, get_all_transactions
+from backend.models.income import IncomeCreate
+from backend.models.expense import ExpenseCreate
 
 
-def add_income(amount):
+def add_income(income: IncomeCreate):
 
     insert_table(
-        amount,
+        income.amount,
         date.today(),
         "income",
         None
         )
 
-def add_expense(amount):
+def add_expense(expense: ExpenseCreate):
 
     insert_table(
-        amount,
+        expense.amount,
         date.today(),
          "expense",
          None
@@ -33,6 +35,9 @@ def balance_acount():
         elif transaction_type == "expense":
             balance -= amount
 
-
     return balance
+
+
+def get_transactions():
+    return get_all_transactions()
 
