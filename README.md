@@ -1,6 +1,7 @@
 # Finance App
 
 Simple CLI finance tracker in Python.
+Change to FastAPI
 
 ## Features
 - Add income
